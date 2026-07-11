@@ -7,18 +7,14 @@
 // Issue page
 
 .issue {
-  @if not variables.$clean-issues {
-    &.details {
-      padding: variables.$issue-padding;
-      border: 1px solid variables.$issue-border;
-      border-radius: variables.$border-radius-base;
-      background-color: variables.$issue-bg;
-      color: variables.$issue-text;
-    }
-  }
-
   &.details {
     margin-bottom: variables.$line-height-computed;
+    padding: variables.$issue-padding;
+    border: 1px solid variables.$issue-border;
+    border-radius: variables.$panel-border-radius;
+    background-color: variables.$issue-bg;
+    box-shadow: variables.$panel-shadow;
+    color: variables.$issue-text;
     overflow-wrap: break-word;
 
     @if variables.$use-gravatars {
@@ -185,7 +181,7 @@
 
     > tbody > tr {
       th {
-        color: variables.$gray-750;
+        color: variables.$gray-500;
         font-weight: variables.$font-weight-normal;
       }
 
@@ -270,7 +266,7 @@
     .label {
       box-sizing: border-box;
       float: left;
-      color: variables.$gray-750;
+      color: variables.$gray-500;
     }
 
     .value {
@@ -452,6 +448,20 @@ div.thumbnails {
 }
 
 #history {
+  position: relative;
+
+  @if variables.$use-gravatars {
+    &::before {
+      content: "";
+      position: absolute;
+      top: 45px;
+      bottom: 20px;
+      left: 16px;
+      width: 2px;
+      background-color: variables.$gray-200;
+    }
+  }
+
   > .tabs {
     margin-bottom: variables.$line-height-computed + 2px * 2;
   }
@@ -602,7 +612,7 @@ div.thumbnails {
         content: " ";
         display: block;
         position: absolute;
-        top: 9px;
+        top: 15px;
         right: 100%;
         left: -14px;
         width: 0;

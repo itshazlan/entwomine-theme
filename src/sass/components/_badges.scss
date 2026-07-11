@@ -11,7 +11,7 @@ span.private,
   margin-right: variables.$badge-space;
   margin-left: variables.$badge-space;
   padding: variables.$badge-padding-v variables.$badge-padding-h;
-  border: 1px solid;
+  border: 1px solid transparent;
   border-radius: variables.$badge-border-radius;
   font-size: variables.$badge-font-size;
   font-weight: variables.$badge-font-weight;
@@ -22,10 +22,9 @@ span.private,
 
 span.private,
 .badge-private {
-  padding: (variables.$badge-padding-v + 1px) (variables.$badge-padding-h + 1px);
-  border: 0;
-  background: variables.$brand-warning;
-  color: variables.shade(variables.$brand-warning, 950);
+  border: 1px solid #fed7aa;
+  background-color: #ffedd5;
+  color: #ea580c;
 
   h3 & {
     font-size: variables.$font-size-small-px;
@@ -34,28 +33,31 @@ span.private,
 
 tr.group .count,
 .badge-count {
-  padding: (variables.$badge-padding-v + 1px) (variables.$badge-padding-h + 1px);
-  border: 0;
-  background: variables.$brand-primary;
-  color: variables.$brand-text;
+  border: 1px solid variables.$gray-200;
+  background-color: variables.$gray-100;
+  color: variables.$gray-700;
 }
 
 .badge-status-open {
-  border-color: variables.$blue;
-  color: variables.$blue;
+  border-color: #bfdbfe;
+  background-color: #dbeafe;
+  color: #2563eb;
 }
 
 .badge-status-locked {
-  border-color: variables.$gray-750;
-  color: variables.$gray-750;
+  border-color: variables.$gray-200;
+  background-color: variables.$gray-100;
+  color: variables.$gray-600;
 }
 
 .badge-status-closed {
-  border-color: variables.$green;
-  color: variables.$green;
+  border-color: #bbf7d0;
+  background-color: #dcfce7;
+  color: #16a34a;
 }
 
 .badge-issues-count {
-  border-color: variables.$gray-400;
+  border-color: variables.$gray-200;
   background-color: variables.$gray-100;
+  color: variables.$gray-700;
 }

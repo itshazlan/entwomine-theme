@@ -9,17 +9,18 @@
 
 // Top menu
 
+$top-menu-padding-vertical: 8px;
+$top-menu-padding-horizontal: variables.$padding-side;
+
 #top-menu {
-  $top-menu-padding-vertical: variables.$padding-small-vertical + 1px;
-  $top-menu-padding-horizontal: variables.$padding-side;
-
-  @include clearfix.clearfix;
-
   box-sizing: border-box;
   padding: $top-menu-padding-vertical $top-menu-padding-horizontal;
   background: variables.$top-menu-bg;
   color: variables.$top-menu-text;
   font-size: variables.$font-size-small;
+  line-height: 20px;
+
+  @include clearfix.clearfix;
 
   ul {
     @include clearfix.clearfix;
@@ -29,7 +30,7 @@
   }
 
   li {
-    margin: 0 .8em 0 0;
+    margin: 0 .4em 0 0;
     padding: 0;
     float: left;
     list-style-type: none;
@@ -37,12 +38,27 @@
   }
 
   a {
+    display: inline-block;
+    margin-top: -3px;
+    margin-bottom: -3px;
+    padding: 3px 8px;
+    transition: background-color variables.$transition-time-long ease-in-out, color variables.$transition-time-long ease-in-out;
+    border-radius: 4px;
     color: variables.$top-menu-link;
     font-weight: variables.$font-weight-bold;
 
     &:hover {
+      background-color: rgb(255 255 255 / 0.08);
       color: variables.$top-menu-link-hover;
       text-decoration: none;
+    }
+
+    li.active &,
+    li.selected &,
+    &.active,
+    &.selected {
+      background-color: variables.$indigo !important;
+      color: variables.$white !important;
     }
 
     &.login {
@@ -92,10 +108,44 @@
   }
 }
 
+body.controller-welcome.action-index #top-menu a.home,
+body.controller-my.action-page #top-menu a.my-page,
+body.controller-my:not(.action-page) #top-menu a.my-account,
+body.controller-admin #top-menu a.administration,
+body.controller-users #top-menu a.administration,
+body.controller-groups #top-menu a.administration,
+body.controller-roles #top-menu a.administration,
+body.controller-trackers #top-menu a.administration,
+body.controller-issue_statuses #top-menu a.administration,
+body.controller-custom_fields #top-menu a.administration,
+body.controller-enumerations #top-menu a.administration,
+body.controller-settings #top-menu a.administration,
+body.controller-plugins #top-menu a.administration {
+  background-color: variables.$indigo !important;
+  color: variables.$white !important;
+}
+
+body.controller-projects #top-menu a.projects,
+body.controller-activities #top-menu a.projects,
+body.controller-issues #top-menu a.projects,
+body.controller-timelog #top-menu a.projects,
+body.controller-gantts #top-menu a.projects,
+body.controller-calendars #top-menu a.projects,
+body.controller-news #top-menu a.projects,
+body.controller-documents #top-menu a.projects,
+body.controller-wiki #top-menu a.projects,
+body.controller-files #top-menu a.projects,
+body.controller-boards #top-menu a.projects,
+body.controller-messages #top-menu a.projects,
+body.controller-repositories #top-menu a.projects {
+  background-color: variables.$indigo !important;
+  color: variables.$white !important;
+}
+
 #account {
   float: right;
 
-  > ul > li {
+  >ul>li {
     margin-right: 0;
     margin-left: .8em;
   }
@@ -107,19 +157,31 @@
 #header {
   @include clearfix.clearfix;
 
-  position: relative;
+  border-bottom: 1px solid rgb(0 0 0 / 0.25);
   background-color: variables.$header-bg;
   color: variables.$header-text;
 
-  > h1 {
+  >h1 {
+    position: relative;
     padding: variables.$header-padding-vertical variables.$header-padding-horizontal;
 
     @if variables.$use-logo {
       padding-left: variables.$logo-image-width + variables.$logo-position-horizontal + variables.$logo-space;
-      background-image: url("../images/logo/logo.png");
-      background-repeat: no-repeat;
-      background-position: variables.$logo-position-horizontal variables.$logo-position-vertical;
-      background-size: auto variables.$logo-image-height;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: variables.$logo-position-horizontal;
+        width: variables.$logo-image-width;
+        height: variables.$logo-image-height;
+        transform: translateY(-50%);
+        border-radius: 8px;
+        background-image: url("../images/logo/logo.png");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+      }
     }
 
     .root {
@@ -154,7 +216,7 @@
     color: variables.$header-text;
   }
 
-  > * {
+  >* {
     vertical-align: top;
   }
 
@@ -162,22 +224,35 @@
     display: inline-block;
 
     label {
-      display: inline-block;
-      height: variables.$input-height-base;
-      margin-right: -5px;
-      padding: 0 variables.$padding-small-horizontal;
-      border-radius: variables.$border-radius-base 0 0 variables.$border-radius-base;
-      background-color: variables.$quick-search-label-bg;
+      display: none; // hide label in search bar for a cleaner modern search-input look
     }
 
     input {
-      width: variables.$quick-search-width;
-      border-radius: variables.$quick-search-border-radius;
+      box-sizing: border-box;
+      width: 160px; // smaller search input
+      height: variables.$input-height-base;
+      padding: 6px 12px;
+      transition: border-color variables.$transition-time-long ease-in-out, background-color variables.$transition-time-long ease-in-out, box-shadow variables.$transition-time-long ease-in-out;
+      border: 1px solid rgb(255 255 255 / 0.15);
+      border-radius: variables.$border-radius-base;
+      outline: none;
+      background-color: rgb(255 255 255 / 0.08);
+      color: variables.$gray-200;
+
+      &::placeholder {
+        color: variables.$gray-500;
+      }
+
+      &:focus {
+        border-color: variables.$indigo;
+        background-color: rgb(255 255 255 / 0.15);
+        box-shadow: 0 0 0 3px rgb(79 70 229 / 0.3);
+        color: variables.$white;
+      }
     }
   }
 
-  > form > input,
-  > select {
+  >select {
     border-color: variables.$quick-search-border;
 
     &:focus {
@@ -219,11 +294,22 @@
       @include variants.fa-icon-style(null, "after");
       @include forms.form-field;
 
-      min-width: variables.$quick-search-width;
-      border-color: variables.$quick-search-border;
+      // Override form-field to match dark glassmorphism input style
+      min-width: 180px;
+      border: 1px solid rgb(255 255 255 / 0.15);
+      background-color: rgb(255 255 255 / 0.08);
+      color: variables.$gray-200;
+
+      &:hover {
+        background-color: rgb(255 255 255 / 0.12);
+        color: variables.$gray-100;
+      }
 
       &:focus {
-        border-color: variables.$quick-search-border-focus;
+        border-color: variables.$indigo;
+        background-color: rgb(255 255 255 / 0.15);
+        box-shadow: 0 0 0 3px rgb(79 70 229 / 0.3);
+        color: variables.$white;
       }
 
       &::after {
@@ -232,6 +318,7 @@
         position: absolute;
         top: (variables.$font-size-base * .5);
         right: variables.$input-padding-horizontal;
+        color: variables.$gray-400;
       }
     }
 
@@ -239,10 +326,10 @@
       min-width: variables.$quick-search-box-width;
       background: variables.$quick-search-dropdown-bg;
 
-      > .quick-search {
+      >.quick-search {
         padding: variables.$header-padding-horizontal * .5;
 
-        > input {
+        >input {
           width: 100%;
         }
       }
@@ -251,8 +338,8 @@
     &-items {
       border-top: 1px solid variables.$quick-search-dropdown-border;
 
-      > a,
-      > span {
+      >a,
+      >span {
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -281,55 +368,56 @@
 
   clear: both;
   background-color: variables.$main-menu-bg;
-  box-shadow: inset 0 -1px variables.$main-menu-border;
+  box-shadow: inset 0 -1px rgb(0 0 0 / 0.25);
   color: variables.$text-color;
 
+  // Override tabs plugin fixed-height so flexbox can center the pill
   &.tabs {
     margin-bottom: 0;
     overflow: inherit;
 
-    > ul {
+    >ul {
       height: $tabs-height;
 
-      > li {
-        > a {
-          height: $tabs-height;
-          margin: 0;
-          border: 0 none;
-          border-radius: 0;
-          background: transparent;
-        }
+      >li>a {
+        height: auto; // Release fixed height — flex centering handles vertical alignment
+        margin: 0;
+        border: 0 none;
+        border-radius: 0;
+        background: transparent;
       }
     }
   }
 
-  > ul {
-    @include clearfix.clearfix;
-
+  >ul {
+    display: flex;
+    align-items: center;
+    height: $tabs-height;
     margin: 0;
     padding: 0 (variables.$padding-side - variables.$main-menu-padding-horizontal);
     color: variables.$main-menu-link;
     list-style: none;
 
-    > li {
+    >li {
       position: relative;
-      float: left;
 
       &:hover {
-        > .new-object {
+        >.new-object {
           z-index: 100;
-          border-bottom: 1px solid variables.$main-menu-dropdown-bg;
+          border-radius: 6px;
+          background-color: variables.$main-menu-bg-hover !important;
+          color: variables.$main-menu-link-active !important;
         }
 
-        > .menu-children {
+        >.menu-children {
           visibility: visible;
         }
       }
 
-      > a {
+      >a {
         display: block;
         padding: variables.$main-menu-padding-vertical variables.$main-menu-padding-horizontal;
-        transition: box-shadow variables.$transition-time-long;
+        transition: color variables.$transition-time-long ease-in-out, background-color variables.$transition-time-long ease-in-out, border-color variables.$transition-time-long ease-in-out;
         color: variables.$main-menu-link;
         line-height: variables.$line-height-computed;
         white-space: nowrap;
@@ -341,30 +429,34 @@
 
         &:hover,
         &:focus {
+          border-radius: 6px;
           background-color: variables.$main-menu-bg-hover;
-          box-shadow: inset 0 (-(variables.$main-menu-shadow-width)) 0 variables.$main-menu-shadow-hover;
+          color: variables.$main-menu-link-active;
           text-decoration: none;
         }
 
         &.selected {
-          padding-bottom: variables.$main-menu-padding-vertical - variables.$main-menu-shadow-width;
-          border-bottom: 3px solid variables.$main-menu-shadow-active;
-          background-color: variables.$main-menu-bg-active;
+          padding: 6px 16px;
+          border-radius: 6px;
+          background-color: variables.$main-menu-shadow-active;
           box-shadow: none;
-          color: variables.$main-menu-link-active;
+          color: variables.$white;
           font-weight: variables.$font-weight-semi-bold;
         }
 
         &.new-object {
+          display: flex;
           position: relative;
+          align-items: center;
+          justify-content: center;
           width: $tabs-height;
+          height: $tabs-height;
           margin-right: variables.$main-menu-padding-horizontal;
-          padding-bottom: variables.$main-menu-padding-vertical - 1px;
-          border: 1px solid variables.$main-menu-border;
-          border-width: 0 1px;
-          background-color: variables.$main-menu-dropdown-bg;
+          border: none !important;
+          background-color: transparent !important;
+          color: variables.$main-menu-link !important;
           font-family: fa-variables.$fa-style-family;
-          font-size: .85em;
+          font-size: 1.1em;
           font-weight: variables.$font-weight-bold;
 
           &:hover,
@@ -381,19 +473,21 @@
   }
 
   .menu-children {
-    @include shadows.nice-shadow(2);
-
     display: block;
     visibility: hidden;
     position: absolute;
     z-index: 1001;
-    min-width: 130px;
-    margin: 0 1px;
-    padding: 0;
+    top: 100%;
+    left: 0;
+    min-width: 160px;
+    margin-top: 6px;
+    padding: 6px;
     overflow: hidden;
     transition: visibility 0ms 50ms;
-    border-radius: 0 0 variables.$border-radius-base variables.$border-radius-base;
-    background: variables.$main-menu-dropdown-bg;
+    border: 1px solid variables.$gray-200;
+    border-radius: 8px;
+    background: variables.$white;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
     list-style: none;
 
     &.visible {
@@ -402,20 +496,20 @@
 
     a {
       display: block;
-      padding: variables.$tab-padding-vertical (variables.$tab-padding-horizontal * 2);
-      border-top: 1px solid variables.$main-menu-border;
-      color: variables.$main-menu-link;
+      margin: 2px 0;
+      padding: 8px 12px;
+      border: none !important;
+      border-radius: 6px;
+      color: variables.$gray-800 !important;
+      font-size: variables.$font-size-small;
+      font-weight: variables.$font-weight-semi-bold;
 
       &:hover,
       &:focus {
-        background-color: variables.$component-active-bg;
-        color: variables.$component-active-color;
+        background-color: variables.$indigo;
+        color: variables.$white !important;
         text-decoration: none;
       }
-    }
-
-    > li:first-child > a {
-      border: 0 none;
     }
   }
 
@@ -424,7 +518,7 @@
     border-color: variables.$main-menu-border;
     background-color: variables.$main-menu-bg;
 
-    > button {
+    >button {
       box-sizing: border-box;
       height: $tabs-height - 1px;
       background-color: variables.$main-menu-bg;

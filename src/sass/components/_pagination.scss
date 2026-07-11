@@ -22,8 +22,9 @@
   > .page {
     display: inline-block;
     padding: variables.$pagination-padding-vertical variables.$pagination-padding-horizontal;
+    transition: background-color variables.$transition-time-long ease-in-out, border-color variables.$transition-time-long ease-in-out, color variables.$transition-time-long ease-in-out;
     border: 1px solid variables.$pagination-border;
-    border-radius: variables.$border-radius-base;
+    border-radius: 6px;
     background-color: variables.$pagination-bg;
     color: variables.$pagination-color;
     text-decoration: none;

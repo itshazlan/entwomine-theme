@@ -21,28 +21,28 @@ $color-status:                  true !default;
 $color-priorities:              false !default;
 $priority-icon:                 true !default;
 $use-gravatars:                 true !default;
-$use-logo:                      false !default;
+$use-logo:                      true !default;
 $use-project-tiles:             true !default;
-$issue-subject-large:           true !default;
+$issue-subject-large:           false !default;
 $enable-sidebar-toggler:        true !default;
 $wiki-page-more-vertical-space: true !default;
 
 
 // Colors
 
-$blue:                          #169 !default;
-$indigo:                        #4e65e5 !default;
-$purple:                        #614ba6 !default;
-$pink:                          #eb5286 !default;
-$red:                           #e5123d !default;
-$orange:                        #fc8c12 !default;
-$yellow:                        #ffc107 !default;
-$green:                         #029934 !default;
-$teal:                          #00b3ad !default;
+$blue:                          #2563eb !default; // Blue 600
+$indigo:                        #1d4ed8 !default; // Premium Corporate Blue 700
+$purple:                        #7c3aed !default; // Purple 600
+$pink:                          #db2777 !default; // Pink 600
+$red:                           #dc2626 !default; // Red 600
+$orange:                        #ea580c !default; // Orange 600
+$yellow:                        #eab308 !default; // Yellow 500
+$green:                         #16a34a !default; // Green 600
+$teal:                          #0d9488 !default; // Teal 600
 
 $white:                         #fff !default;
-$black:                         #000 !default;
-$gray:                          hsl(color.channel($indigo, 'hue', $space: hsl), 20%, 85%) !default;
+$black:                         #0f172a !default; // Slate 900
+$gray:                          #64748b !default; // Slate 500
 
 $shade-map: (
   50:                           87.5%,
@@ -66,23 +66,24 @@ $shade-map: (
   @return color.adjust(color.mix($mixer, $color, map.get($shade-map, $shade)), $saturation: ($saturation * 1%));
 }
 
-$gray-50:                       shade($gray, 50) !default;
-$gray-100:                      shade($gray, 100) !default;
-$gray-200:                      shade($gray, 200) !default;
-$gray-250:                      shade($gray, 250) !default;
-$gray-300:                      shade($gray, 300) !default;
-$gray-400:                      shade($gray, 400) !default;
+// Premium Slate Gray scale
+$gray-50:                       #f8fafc !default;
+$gray-100:                      #f1f5f9 !default;
+$gray-200:                      #e2e8f0 !default;
+$gray-250:                      #cbd5e1 !default;
+$gray-300:                      #cbd5e1 !default;
+$gray-400:                      #94a3b8 !default;
 $gray-500:                      $gray !default;
-$gray-600:                      shade($gray, 600) !default;
-$gray-700:                      shade($gray, 700) !default;
-$gray-750:                      shade($gray, 750) !default;
-$gray-800:                      shade($gray, 800) !default;
-$gray-900:                      shade($gray, 900) !default;
-$gray-950:                      shade($gray, 950) !default;
+$gray-600:                      #475569 !default;
+$gray-700:                      #334155 !default;
+$gray-750:                      #1e293b !default;
+$gray-800:                      #1e293b !default;
+$gray-900:                      #0f172a !default;
+$gray-950:                      #020617 !default;
 
-$brand-primary:                 #628db6 !default;
+$brand-primary:                 $indigo !default;
 $brand-text:                    $white !default;
-$brand-accent:                  shade($brand-primary, 50) !default;
+$brand-accent:                  #1e3a8a !default; // Navy Blue 900
 
 $brand-info:                    $blue !default;
 $brand-success:                 $green !default;
@@ -97,11 +98,11 @@ $state-danger:                  shade($brand-danger, 100) !default;
 
 // Scaffolding
 
-$body-bg:                       $white !default;
-$text-color:                    $gray-800 !default;
+$body-bg:                       $gray-50 !default; // Slate-50 background for a premium feel
+$text-color:                    $gray-800 !default; // Slate-800 for high reading comfort
 
-$link-color:                    $blue !default;
-$link-hover-color:              $red !default;
+$link-color:                    $indigo !default; // Corporate Blue link color
+$link-hover-color:              #1e3a8a !default; // Navy Blue hover color
 $link-hover-decoration:         underline !default;
 $link-closed-decoration:        line-through !default;
 $link-color-issue-closed:       $gray-750 !default;
@@ -111,7 +112,8 @@ $link-color-user-locked:        $gray-750 !default;
 
 // Typography
 
-$font-family-sans-serif:        system-ui,
+$font-family-sans-serif:        "Inter",
+                                system-ui,
                                 /* macOS 10.11-10.12 */ -apple-system,
                                 /* Windows 6+ */ Segoe UI,
                                 /* Android 4+ */ Roboto,
@@ -124,7 +126,8 @@ $font-family-sans-serif:        system-ui,
                                 /* Windows emoji */ "Segoe UI Symbol",
                                 /* Linux emoji */ "Noto Color Emoji" !default;
 
-$font-family-monospace:         /* macOS 10.10+ */ Menlo,
+$font-family-monospace:         "JetBrains Mono",
+                                /* macOS 10.10+ */ Menlo,
                                 /* Windows 6+ */ Consolas,
                                 /* Android 4+ */ Roboto Mono,
                                 /* Ubuntu 10.10+ */ Ubuntu Monospace,
@@ -152,9 +155,9 @@ $font-size-h4:                  1.286em !default;
 $font-size-h5:                  1em !default;
 $font-size-h6:                  1em !default;
 
-$line-height-base:              1.4286 !default; // 20/14
+$line-height-base:              1.5 !default; // 21/14
 $line-height-large:             1.33 !default;
-$line-height-computed:          math.floor(($font-size-base * $line-height-base)) !default; // ~20px
+$line-height-computed:          math.floor(($font-size-base * $line-height-base)) !default; // ~21px
 
 $headings-font-weight:          600 !default;
 $headings-line-height:          1.4 !default;
@@ -170,14 +173,14 @@ $wiki-line-height:              1.6 !default;
 $wiki-preview-bg:               $body-bg !default;
 
 $toc-bg:                        $gray-50 !default;
-$toc-border:                    $gray-300 !default;
+$toc-border:                    $gray-200 !default;
 $toc-text:                      $text-color !default;
 $toc-link:                      $link-color !default;
 $toc-link-hover:                $link-hover-color !default;
-$toc-shadow:                    0 1px 3px rgba($black, .07) !default;
+$toc-shadow:                    0 4px 6px -1px rgba($black, 0.05) !default;
 $toc-active-link:               color.adjust($link-color, $lightness: -10%) !default;
 $toc-active-link-hover:         shade($toc-active-link, 700) !default;
-$toc-active-border:             $link-color !default;
+$toc-active-border:             $indigo !default;
 
 
 // Components
@@ -192,9 +195,9 @@ $padding-small-horizontal:      10px !default;
 $padding-side:                  20px !default;
 $padding-wiki:                  20px !default;
 
-$border-radius-base:            3px !default;
-$border-radius-large:           4px !default;
-$border-radius-small:           2px !default;
+$border-radius-base:            6px !default;
+$border-radius-large:           8px !default;
+$border-radius-small:           4px !default;
 
 $hr-border:                     $gray-600 !default;
 $abbr-border-color:             $gray-600 !default;
@@ -232,8 +235,8 @@ $table-list-highlight-rows:     true !default;
 $table-bg:                      transparent !default;
 $table-accent-factor:           .15 !default;
 $table-hover-factor:            .4 !default;
-$table-bg-accent:               rgba($gray-500, $table-accent-factor) !default;
-$table-bg-hover:                rgba($gray-500, $table-hover-factor) !default;
+$table-bg-accent:               $gray-50 !default;
+$table-bg-hover:                $gray-100 !default;
 $table-bg-active:               $table-bg-hover !default;
 
 $table-border-color:            $gray-300 !default;
@@ -244,28 +247,28 @@ $table-color-border-shade:      100 !default;
 
 // Issue statuses
 
-$status-default-bg:             $brand-primary !default;
-$status-default-color:          $brand-text !default;
+$status-default-bg:             $gray-100 !default;
+$status-default-color:          $gray-700 !default;
 $status-default-colors-map: (
   status-1: (
-    background:                 shade($blue, 500),
-    color:                      $white
+    background:                 #dbeafe,
+    color:                      #1e40af
   ),
   status-2: (
-    background:                 shade($orange, 500),
-    color:                      shade($orange, 950)
+    background:                 #ffedd5,
+    color:                      #c2410c
   ),
   status-3: (
-    background:                 shade($green, 600),
-    color:                      $white
+    background:                 #dcfce7,
+    color:                      #15803d
   ),
   status-4: (
-    background:                 shade($purple, 500),
-    color:                      $white
+    background:                 #f3e8ff,
+    color:                      #6b21a8
   ),
   closed: (
-    background:                 shade($red, 500),
-    color:                      $white
+    background:                 #fee2e2,
+    color:                      #991b1b
   )
 ) !default;
 $status-custom-colors-map:      () !default;
@@ -448,22 +451,22 @@ $changeset-deleted-color:       $red !default;
 
 // Buttons
 
-$btn-font-weight:               normal !default;
-$btn-padding-vertical:          3px !default;
-$btn-padding-horizontal:        12px !default;
-$btn-padding-horizontal-small:  8px !default;
+$btn-font-weight:               550 !default;
+$btn-padding-vertical:          4px !default;
+$btn-padding-horizontal:        16px !default;
+$btn-padding-horizontal-small:  10px !default;
 
 $btn-link-color:                $link-color !default;
 $btn-link-bg:                   $body-bg !default;
 $btn-link-border:               $body-bg !default;
 
-$btn-default-color:             $gray-900 !default;
-$btn-default-bg:                $gray-100 !default;
-$btn-default-border:            $gray-500 !default;
-$btn-default-icon-color:        $gray-700 !default;
+$btn-default-color:             $gray-700 !default;
+$btn-default-bg:                $white !default;
+$btn-default-border:            $gray-300 !default;
+$btn-default-icon-color:        $gray-500 !default;
 
 $btn-primary-color:             $white !default;
-$btn-primary-bg:                $blue !default;
+$btn-primary-bg:                $indigo !default;
 $btn-primary-border:            $btn-primary-bg !default;
 
 $btn-success-color:             $white !default;
@@ -519,12 +522,12 @@ $input-border:                  $gray-500 !default;
 $input-border-radius:           $border-radius-small !default;
 $input-border-radius-large:     $border-radius-large !default;
 
-$input-border-focus:            color.adjust($brand-primary, $saturation: 25%) !default;
+$input-border-focus:            #4f46e5 !default;
 $input-border-focus-alpha:      -.4 !default;
 $input-shadow-focus-alpha:      -.8 !default;
 $input-color-placeholder:       $gray-600 !default;
 
-$input-padding-vertical:        $btn-padding-vertical !default;
+$input-padding-vertical:        4px !default;
 $input-padding-horizontal:      8px !default;
 
 $input-height-base:             ($line-height-computed + ($input-padding-vertical * 2) + 2) !default;
@@ -546,58 +549,58 @@ $check-list-offset-top:         $input-padding-vertical + 1px;
 
 // Top
 
-$top-menu-bg:                   shade($brand-primary, 700) !default;
-$top-menu-text:                 shade($brand-primary, 100) !default;
-$top-menu-link:                 shade($brand-primary, 100) !default;
-$top-menu-link-hover:           shade($brand-primary, 50) !default;
+$top-menu-bg:                   #0f172a !default; // Slate 900
+$top-menu-text:                 $gray-400 !default;
+$top-menu-link:                 $gray-400 !default;
+$top-menu-link-hover:           $white !default;
 
-$header-bg:                     $brand-primary !default;
-$header-text:                   $brand-text !default;
-$header-link:                   $brand-text !default;
-$header-root:                   $brand-accent !default;
-$header-padding-vertical:       10px !default;
+$header-bg:                     #0f172a !default; // Slate-900 — unified with top-menu
+$header-text:                   $white !default;
+$header-link:                   #94a3b8 !default; // Slate-400
+$header-root:                   #64748b !default; // Slate-500
+$header-padding-vertical:       14px !default; // slightly taller header
 $header-padding-horizontal:     $padding-side !default;
 $header-title-size:             $font-size-h3 !default;
 $header-title-line-height:      $line-height-computed * 1.5 !default;
 
-$responsive-header-height:      54px !default;
+$responsive-header-height:      56px !default;
 
-$flyout-menu-bg:                shade($header-bg, 700) !default;
+$flyout-menu-bg:                #0f172a !default;
 $flyout-menu-text:              $white !default;
 $flyout-menu-link:              $white !default;
-$flyout-menu-link-active-bg:    shade($header-bg, 50) !default;
-$flyout-menu-link-active:       $text-color !default;
-$flyout-menu-header-bg:         shade($header-bg, 800) !default;
-$flyout-menu-header-border:     shade($header-bg, 800) !default;
+$flyout-menu-link-active-bg:    $indigo !default;
+$flyout-menu-link-active:       $white !default;
+$flyout-menu-header-bg:         #1e293b !default;
+$flyout-menu-header-border:     #1e293b !default;
 $flyout-menu-header-text:       $white !default;
 
-$quick-search-label-bg:         $top-menu-bg !default;
-$quick-search-width:            200px !default;
-$quick-search-border:           $input-border !default;
-$quick-search-border-focus:     shade($header-bg, 800) !default;
-$quick-search-border-radius:    0 $border-radius-small $border-radius-small 0 !default;
+$quick-search-label-bg:         transparent !default;
+$quick-search-width:            220px !default;
+$quick-search-border:           $gray-200 !default;
+$quick-search-border-focus:     $indigo !default;
+$quick-search-border-radius:    $border-radius-base !default;
 $quick-search-box-width:        300px !default;
 $quick-search-dropdown-bg:      $body-bg !default;
-$quick-search-dropdown-border:  $gray-400 !default;
+$quick-search-dropdown-border:  $gray-200 !default;
 
-$logo-image-width:              60px !default;
+$logo-image-width:              40px !default;
 $logo-image-height:             40px !default;
 $logo-position-horizontal:      $header-padding-horizontal !default;
 $logo-position-vertical:        center !default;
-$logo-space:                    $header-padding-vertical !default;
+$logo-space:                    12px !default;
 
-$main-menu-bg:                  $gray-100 !default;
-$main-menu-bg-hover:            $gray-100 !default;
-$main-menu-bg-active:           transparent !default;
-$main-menu-link:                $gray-900 !default;
-$main-menu-link-active:         $black !default;
-$main-menu-border:              $gray-400 !default;
-$main-menu-shadow-hover:        $gray-600 !default;
-$main-menu-shadow-width:        3px !default;
-$main-menu-shadow-active:       $brand-primary !default;
-$main-menu-padding-vertical:    $padding-large-vertical !default;
-$main-menu-padding-horizontal:  5px !default;
-$main-menu-dropdown-bg:         $gray-50;
+$main-menu-bg:                  #1e293b !default; // Slate-800 — unified dark nav
+$main-menu-bg-hover:            rgb(255 255 255 / 0.08) !default;
+$main-menu-bg-active:           rgb(255 255 255 / 0.12) !default;
+$main-menu-link:                #94a3b8 !default; // Slate-400 — muted on dark
+$main-menu-link-active:         $white !default; // white text when selected
+$main-menu-border:              rgb(255 255 255 / 0.1) !default;
+$main-menu-shadow-hover:        rgb(255 255 255 / 0.15) !default;
+$main-menu-shadow-width:        2px !default; // thin active line
+$main-menu-shadow-active:       $indigo !default; // Indigo active tab underline
+$main-menu-padding-vertical:    12px !default; // cleaner spacing
+$main-menu-padding-horizontal:  8px !default;
+$main-menu-dropdown-bg:         $white;
 
 
 // Pagination
@@ -605,21 +608,21 @@ $main-menu-dropdown-bg:         $gray-50;
 $pagination-padding-vertical:   $btn-padding-vertical !default;
 $pagination-padding-horizontal: 10px !default;
 
-$pagination-color:              $gray-900 !default;
-$pagination-bg:                 $gray-200 !default;
+$pagination-color:              $gray-750 !default;
+$pagination-bg:                 $white !default;
 $pagination-border:             $gray-200 !default;
 
 $pagination-hover-color:        $gray-900 !default;
-$pagination-hover-bg:           $gray-300 !default;
+$pagination-hover-bg:           $gray-50 !default;
 $pagination-hover-border:       $gray-300 !default;
 
-$pagination-active-color:       $component-active-color !default;
-$pagination-active-bg:          $component-active-bg !default;
-$pagination-active-border:      $component-active-bg !default;
+$pagination-active-color:       $white !default;
+$pagination-active-bg:          $indigo !default;
+$pagination-active-border:      $indigo !default;
 
-$pagination-inactive-color:     $gray-500 !default;
-$pagination-inactive-bg:        $gray-50 !default;
-$pagination-inactive-border:    $gray-100 !default;
+$pagination-inactive-color:     $gray-400 !default;
+$pagination-inactive-bg:        $white !default;
+$pagination-inactive-border:    $gray-200 !default;
 
 
 // Tabs
@@ -641,12 +644,12 @@ $sidebar-width:                 270px !default;
 $sidebar-padding-vertical:      $padding-base-vertical !default;
 $sidebar-padding-horizontal:    $padding-side !default;
 $sidebar-width-computed:        $sidebar-width - ($sidebar-padding-horizontal * 2) - 1px !default;
-$sidebar-link-hover-bg:         $gray-200 !default;
+$sidebar-link-hover-bg:         $gray-100 !default;
 $sidebar-link-hover-text:       $gray-900 !default;
-$sidebar-link-active-bg:        $body-bg !default;
-$sidebar-link-active-border:    $gray-400 !default;
-$sidebar-link-active-side:      $red !default;
-$sidebar-link-active-text:      $gray-950 !default;
+$sidebar-link-active-bg:        $white !default;
+$sidebar-link-active-border:    $gray-200 !default;
+$sidebar-link-active-side:      $indigo !default;
+$sidebar-link-active-text:      $gray-900 !default;
 $sidebar-toggler-top-position:  1px !default;
 $sidebar-toggler-size:          16px !default;
 
@@ -676,25 +679,25 @@ $flash-error-link:              shade($brand-danger, 950) !default;
 
 // Progress bars
 
-$progress-height:               12px !default;
-$progress-bg:                   rgba($gray-500, .5) !default;
-$progress-bar-bg:               $brand-primary !default;
-$progress-bar-success-bg:       $brand-success !default;
+$progress-height:               8px !default;
+$progress-bg:                   $gray-200 !default;
+$progress-bar-bg:               $indigo !default;
+$progress-bar-success-bg:       $green !default;
 $progress-bar-danger-bg:        $brand-danger !default;
 $progress-bar-info-bg:          $brand-info !default;
 
 
 // Panels
 
-$panel-body-padding-vertical:   15px !default;
-$panel-body-padding-horizontal: 15px !default;
+$panel-body-padding-vertical:   20px !default;
+$panel-body-padding-horizontal: 24px !default;
 $panel-body-padding:            $panel-body-padding-vertical $panel-body-padding-horizontal !default;
 $panel-color:                   $text-color !default;
-$panel-bg:                      $gray-50 !default;
-$panel-border:                  $gray-400 !default;
-$panel-border-radius:           $border-radius-base !default;
-$panel-shadow:                  0 1px 2px rgba($black, .07),
-                                0 3px 8px rgba($black, .04) !default;
+$panel-bg:                      $white !default; // Clean white panels
+$panel-border:                  $gray-200 !default;
+$panel-border-radius:           12px !default; // Smooth 12px rounded corners
+$panel-shadow:                  0 4px 12px 0 rgb(0 0 0 / 0.05),
+                                0 2px 4px 0 rgb(0 0 0 / 0.05) !default;
 
 
 // Tooltips
@@ -708,11 +711,11 @@ $tooltip-link:                  $link-color !default;
 
 // Issue
 
-$issue-bg:                      $gray-50 !default;
-$issue-border:                  $gray-500 !default;
+$issue-bg:                      $white !default;
+$issue-border:                  $gray-200 !default;
 $issue-text:                    $text-color !default;
 
-$issue-padding:                 15px !default;
+$issue-padding:                 20px !default;
 $issue-gravatar-size:           50px !default;
 $issue-heading-size:            1.75 !default;
 
@@ -722,8 +725,8 @@ $issue-attribute-padding-h:     5px !default;
 
 // Speech "bubbles"
 
-$bubble-bg:                     $issue-bg !default;
-$bubble-border:                 $issue-border !default;
+$bubble-bg:                     $white !default;
+$bubble-border:                 $gray-200 !default;
 $bubble-text:                   $issue-text !default;
 $bubble-gravatar-size:          24px !default;
 $bubble-gravatar-space:         12px !default;
@@ -736,11 +739,11 @@ $bubble-target-shadow-alpha:    -.8 !default;
 // Badges
 
 $badge-space:                   2px !default;
-$badge-padding-v:               0 !default;
-$badge-padding-h:               5px !default;
-$badge-border-radius:           $border-radius-base !default;
+$badge-padding-v:               2px !default;
+$badge-padding-h:               8px !default;
+$badge-border-radius:           9999px !default;
 $badge-font-size:               $font-size-small !default;
-$badge-font-weight:             $font-weight-bold !default;
+$badge-font-weight:             600 !default;
 
 
 // Media queries breakpoints

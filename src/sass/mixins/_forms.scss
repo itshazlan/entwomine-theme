@@ -7,18 +7,19 @@
 @mixin form-field {
   height: variables.$input-height-base;
   padding: variables.$input-padding-vertical variables.$input-padding-horizontal;
+  transition: border-color variables.$transition-time-long ease-in-out, box-shadow variables.$transition-time-long ease-in-out;
   border: 1px solid variables.$input-border;
   border-radius: variables.$input-border-radius;
   background-color: variables.$input-bg;
-  box-shadow: inset 0 1px 2px rgb(0 0 0 / .075);
+  box-shadow: none; // flat inputs
   color: variables.$input-color;
 }
 
 @mixin form-control-focus() {
   &:focus {
-    border-color: color.adjust(variables.$input-border-focus, $alpha: variables.$input-border-focus-alpha);
+    border-color: variables.$input-border-focus;
     outline: 0;
-    box-shadow: inset 0 1px 2px color.adjust(variables.$black, $alpha: -.925), 0 0 0 2px color.adjust(variables.$input-border-focus, $alpha: variables.$input-shadow-focus-alpha);
+    box-shadow: 0 0 0 2px rgba(variables.$input-border-focus, 0.15); // soft Indigo focus glow
   }
 }
 

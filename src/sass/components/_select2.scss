@@ -1,0 +1,148 @@
+@use "../variables";
+
+// Custom styles to override Select2 default theme and match our modern Slate/Indigo design system
+
+.select2-container--default {
+  .select2-selection--single {
+    display: flex;
+    align-items: center;
+    height: variables.$input-height-base;
+    padding: 0 variables.$padding-base-horizontal;
+    transition: border-color variables.$transition-time-long ease-in-out, box-shadow variables.$transition-time-long ease-in-out;
+    border: 1px solid variables.$gray-300;
+    border-radius: variables.$border-radius-base;
+    background-color: variables.$white;
+
+    &:focus, &.select2-container--focus, &.select2-container--open {
+      border-color: variables.$input-border-focus;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(variables.$input-border-focus, 0.15);
+    }
+
+    .select2-selection__rendered {
+      padding-right: 20px;
+      padding-left: 0;
+      color: variables.$text-color;
+      font-size: variables.$font-size-base;
+      line-height: 20px;
+    }
+
+    .select2-selection__arrow {
+      display: flex;
+      right: 10px;
+      align-items: center;
+      justify-content: center;
+      height: variables.$input-height-base - 2px;
+
+      b {
+        border-width: 5px 4px 0;
+        border-color: variables.$gray-500 transparent transparent transparent;
+      }
+    }
+  }
+
+  &.select2-container--open {
+    .select2-selection--single {
+      border-color: variables.$input-border-focus;
+      box-shadow: 0 0 0 2px rgba(variables.$input-border-focus, 0.15);
+
+      .select2-selection__arrow b {
+        border-width: 0 4px 5px;
+        border-color: transparent transparent variables.$gray-500 transparent;
+      }
+    }
+  }
+
+  // Multiple selection styling
+  .select2-selection--multiple {
+    min-height: variables.$input-height-base;
+    padding: 2px 6px;
+    transition: border-color variables.$transition-time-long ease-in-out, box-shadow variables.$transition-time-long ease-in-out;
+    border: 1px solid variables.$gray-300;
+    border-radius: variables.$border-radius-base;
+    background-color: variables.$white;
+
+    .select2-selection__rendered {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 0;
+      gap: 4px;
+    }
+
+    .select2-selection__choice {
+      display: flex;
+      align-items: center;
+      margin: 0;
+      padding: 2px 8px;
+      border: 1px solid variables.$gray-200;
+      border-radius: variables.$border-radius-small;
+      background-color: variables.$gray-100;
+      color: variables.$text-color;
+      font-size: variables.$font-size-small;
+      gap: 4px;
+    }
+
+    .select2-selection__choice__remove {
+      margin: 0;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: variables.$gray-500;
+      font-weight: bold;
+      cursor: pointer;
+
+      &:hover {
+        background: transparent;
+        color: variables.$red;
+      }
+    }
+  }
+
+  // Dropdown container
+  .select2-dropdown {
+    z-index: 9999;
+    overflow: hidden;
+    border: 1px solid variables.$gray-200;
+    border-radius: variables.$border-radius-large;
+    background-color: variables.$white;
+    box-shadow: variables.$panel-shadow;
+  }
+
+  .select2-search--dropdown {
+    padding: 8px;
+
+    .select2-search__field {
+      padding: 6px 10px;
+      border: 1px solid variables.$gray-300;
+      border-radius: variables.$border-radius-small;
+      outline: none;
+      font-size: variables.$font-size-base;
+
+      &:focus {
+        border-color: variables.$input-border-focus;
+        box-shadow: 0 0 0 2px rgba(variables.$input-border-focus, 0.15);
+      }
+    }
+  }
+
+  // Dropdown options
+  .select2-results__options {
+    max-height: 250px;
+  }
+
+  .select2-results__option {
+    padding: 8px 12px;
+    color: variables.$text-color;
+    font-size: variables.$font-size-base;
+
+    &[aria-selected="true"] {
+      background-color: variables.$gray-100;
+      color: variables.$text-color;
+    }
+  }
+
+  .select2-results__option--highlighted[aria-selected] {
+    background-color: variables.$indigo;
+    color: variables.$white;
+  }
+}

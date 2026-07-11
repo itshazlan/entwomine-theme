@@ -6,13 +6,13 @@
 @use "../vendor/font-awesome/mixins" as fa-mixins;
 
 $icon-map: (
-  icon-add:                     fa-variables.$fa-var-plus-square,
-  icon-edit:                    fa-variables.$fa-var-pencil,
+  icon-add:                     fa-variables.$fa-var-square-plus,
+  icon-edit:                    fa-variables.$fa-var-edit,
   icon-copy:                    fa-variables.$fa-var-copy,
   icon-duplicate:               fa-variables.$fa-var-clipboard,
-  icon-del:                     fa-variables.$fa-var-trash,
+  icon-del:                     fa-variables.$fa-var-trash-can,
   icon-move:                    fa-variables.$fa-var-arrows,
-  icon-save:                    fa-variables.$fa-var-save,
+  icon-save:                    fa-variables.$fa-var-floppy-disk,
   icon-download:                fa-variables.$fa-var-download,
   icon-cancel:                  fa-variables.$fa-var-ban,
   icon-multiple:                fa-variables.$fa-var-plus-circle,
@@ -213,7 +213,14 @@ $icons-selector: ();
         or $class == "icon-bookmark"
         or $class == "icon-bookmark-off"
         or $class == "icon-bookmarked-project"
-        or $class == "icon-heart-off" {
+        or $class == "icon-heart-off"
+        or $class == "icon-add"
+        or $class == "icon-edit"
+        or $class == "icon-copy"
+        or $class == "icon-duplicate"
+        or $class == "icon-del"
+        or $class == "icon-save"
+        or $class == "icon-help" {
       @include variants.fa-icon-style("Regular");
     }
   }

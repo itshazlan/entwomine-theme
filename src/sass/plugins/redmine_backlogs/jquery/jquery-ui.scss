@@ -25,10 +25,10 @@
 .ui-helper-reset {
   margin: 0;
   padding: 0;
-  list-style: none;
   border: 0;
   outline: 0;
   font-size: 100%;
+  list-style: none;
   text-decoration: none;
 }
 
@@ -502,8 +502,8 @@
 }
 
 .ui-corner-bottom {
-  border-bottom-left-radius: variables.$border-radius-base;
   border-bottom-right-radius: variables.$border-radius-base;
+  border-bottom-left-radius: variables.$border-radius-base;
 }
 
 .ui-corner-right {
@@ -698,6 +698,7 @@
 
 .ui-menu {
   @include shadows.nice-shadow(2);
+
   display: block;
   margin: 0;
   padding: 2px;
@@ -1009,8 +1010,8 @@ button.ui-button::-moz-focus-inner {
       margin: 0 .2em 1px 0;
       padding: 0;
       float: left;
-      list-style: none;
       border-bottom: 0 !important; // stylelint-disable-line declaration-no-important
+      list-style: none;
       white-space: nowrap;
 
       a {
@@ -1064,6 +1065,7 @@ button.ui-button::-moz-focus-inner {
 
 .ui-datepicker {
   @include shadows.nice-shadow(3);
+
   width: 16em;
   padding: .3em .6em .6em;
   border: 0 none;
@@ -1255,6 +1257,7 @@ button.ui-button::-moz-focus-inner {
 
   .ui-datepicker-buttonpane {
     @include clearfix.clearfix;
+
     margin: .6em 0 0;
     padding: .6em 0 0;
 

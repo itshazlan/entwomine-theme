@@ -56,6 +56,7 @@
 
 .ui-multiselect-menu {
   @include shadows.nice-shadow(2);
+
   display: none;
   position: absolute;
   z-index: 10000;

@@ -48,8 +48,28 @@ a.collapsible.icon-collapsed,
   }
 }
 
-@if variables.$collapsible-animation-time > 0 {
-  fieldset.collapsible {
+fieldset.collapsible {
+  margin-bottom: 20px;
+  padding: variables.$panel-body-padding;
+  border: 1px solid variables.$panel-border;
+  border-radius: variables.$panel-border-radius;
+  background-color: variables.$panel-bg;
+  box-shadow: variables.$panel-shadow;
+
+  > legend {
+    display: block;
+    width: 100%;
+    margin: 0 0 variables.$panel-body-padding-vertical;
+    padding: 0 0 (variables.$panel-body-padding-vertical * 0.5) 0;
+    float: left;
+    border-bottom: 1px solid variables.$gray-200;
+    background-color: transparent;
+    color: variables.$gray-800;
+    font-size: 1.15em;
+    font-weight: variables.$font-weight-bold;
+  }
+
+  @if variables.$collapsible-animation-time > 0 {
     min-height: variables.$line-height-computed;
     max-height: variables.$collapsible-max-height;
     overflow: auto;
@@ -136,7 +156,12 @@ img {
 .autoscroll {
   position: relative;
   margin-bottom: variables.$line-height-computed;
+  padding: variables.$panel-body-padding;
   overflow-x: auto;
+  border: 1px solid variables.$panel-border;
+  border-radius: variables.$panel-border-radius;
+  background-color: variables.$panel-bg;
+  box-shadow: variables.$panel-shadow;
 }
 
 
@@ -146,8 +171,9 @@ img {
   margin-bottom: variables.$line-height-computed;
   padding: variables.$panel-body-padding;
   border: 1px solid variables.$panel-border;
-  border-radius: variables.$border-radius-base;
-  background-color: variables.$panel-bg;
+  border-radius: variables.$panel-border-radius;
+  background-color: variables.$white;
+  box-shadow: variables.$panel-shadow;
   color: variables.$panel-color;
   overflow-wrap: break-word;
 
@@ -468,27 +494,31 @@ ul.projects {
     &.root {
       display: flex;
       flex-wrap: wrap;
-      margin-right: -(variables.$padding-side * .5);
-      margin-left: -(variables.$padding-side * .5);
+      gap: variables.$padding-side * .75;
+      margin-right: 0;
+      margin-left: 0;
 
       > li {
         display: block;
         box-sizing: border-box;
         flex: 0 1 auto;
         width: 100%;
-        margin-right: variables.$padding-side * .5;
-        margin-left: variables.$padding-side * .5;
-        padding: variables.$panel-body-padding;
-        border: 1px solid variables.$panel-border;
-        border-radius: variables.$border-radius-base;
-        background-color: variables.$panel-bg;
+        margin: 0;
+        padding: 20px 24px;
+        transition: box-shadow variables.$transition-time-long ease-in-out, border-color variables.$transition-time-long ease-in-out;
+        border: 1px solid variables.$gray-200;
+        border-radius: 12px;
+        background-color: variables.$white;
         color: variables.$panel-color;
 
-        @media screen and (min-width: variables.$screen-sm-min) { width: calc(50% - #{variables.$padding-side}); }
+        &:hover {
+          border-color: variables.$gray-300;
+          box-shadow: 0 4px 12px 0 rgb(0 0 0 / 0.08);
+        }
 
-        @media screen and (min-width: variables.$screen-md-min) { width: calc(33.333% - #{variables.$padding-side}); }
+        @media screen and (min-width: variables.$screen-sm-min) { width: calc(50% - #{variables.$padding-side * .375}); }
 
-        @media screen and (min-width: variables.$screen-lg-min) { width: calc(25% - #{variables.$padding-side}); }
+        @media screen and (min-width: variables.$screen-md-min) { width: calc(33.333% - #{variables.$padding-side * .5}); }
       }
     }
   }
@@ -506,12 +536,26 @@ ul.projects {
   }
 
   a.project {
+    color: variables.$indigo;
     font-size: variables.$font-size-h3;
     font-weight: variables.$font-weight-bold;
+
+    &:hover {
+      color: variables.$link-hover-color;
+      text-decoration: none;
+    }
 
     &.child {
       font-weight: variables.$font-weight-normal;
     }
+  }
+
+  // Muted description text under project title
+  p {
+    margin-top: 6px;
+    color: variables.$gray-500;
+    font-size: variables.$font-size-small;
+    line-height: 1.5;
   }
 
   div.wiki {

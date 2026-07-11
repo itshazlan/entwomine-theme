@@ -144,3 +144,49 @@ fieldset#notified_events {
     font-weight: variables.$font-weight-bold;
   }
 }
+
+// Wrap administration tables in cards
+body.controller-roles,
+body.controller-trackers,
+body.controller-issue_statuses,
+body.controller-enumerations,
+body.controller-auth_sources,
+body.controller-admin {
+  #content > table.list,
+  #content > form > table.list,
+  #content > form > div > table.list,
+  #content > table:not(.list) {
+    overflow: hidden;
+    border-spacing: 0;
+    border-collapse: separate;
+    border: 1px solid variables.$panel-border;
+    border-radius: variables.$panel-border-radius;
+    background-color: variables.$white;
+    box-shadow: variables.$panel-shadow;
+
+    th {
+      border-top: 0;
+      border-bottom-width: 1px;
+
+      &:first-child {
+        border-top-left-radius: variables.$panel-border-radius - 1px;
+      }
+
+      &:last-child {
+        border-top-right-radius: variables.$panel-border-radius - 1px;
+      }
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+
+      &:first-child {
+        border-bottom-left-radius: variables.$panel-border-radius - 1px;
+      }
+
+      &:last-child {
+        border-bottom-right-radius: variables.$panel-border-radius - 1px;
+      }
+    }
+  }
+}

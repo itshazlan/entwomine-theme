@@ -119,11 +119,55 @@ input[type="search"] {
   -webkit-appearance: none; // stylelint-disable-line property-no-vendor-prefix
 }
 
-input[type="radio"],
-input[type="checkbox"] {
+input[type="radio"] {
   margin: 4px 3px 0 5px;
   line-height: normal;
   vertical-align: top;
+}
+
+input[type="checkbox"] {
+  display: inline-block;
+  position: relative;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin: 0 6px 0 0;
+  transition: background-color variables.$transition-time-long ease-in-out, border-color variables.$transition-time-long ease-in-out, box-shadow variables.$transition-time-long ease-in-out;
+  border: 1px solid variables.$gray-300;
+  border-radius: 4px;
+  outline: none;
+  background-color: variables.$white;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  vertical-align: -3px;
+  cursor: pointer;
+  -webkit-appearance: none; // stylelint-disable-line property-no-vendor-prefix
+  appearance: none;
+
+  &:checked {
+    border-color: variables.$indigo;
+    background-color: variables.$indigo;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath fill-rule='evenodd' d='M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z' clip-rule='evenodd'/%3E%3C/svg%3E");
+  }
+
+  &:focus {
+    border-color: variables.$indigo;
+    box-shadow: 0 0 0 3px rgba(variables.$indigo, 0.15);
+  }
+
+  &:disabled {
+    border-color: variables.$gray-200;
+    background-color: variables.$gray-100;
+    background-image: none;
+    cursor: not-allowed;
+
+    &:checked {
+      border-color: variables.$gray-300;
+      background-color: variables.$gray-300;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2394a3b8'%3E%3Cpath fill-rule='evenodd' d='M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z' clip-rule='evenodd'/%3E%3C/svg%3E");
+    }
+  }
 }
 
 input[type="file"] {
@@ -228,6 +272,29 @@ fieldset {
   padding: (variables.$line-height-computed * .5) 0;
   border: 0 none;
   border-top: 1px solid variables.$legend-border-color;
+
+  &.box,
+  .box & {
+    margin-bottom: variables.$line-height-computed;
+    padding: variables.$panel-body-padding;
+    border: 1px solid variables.$panel-border;
+    border-radius: variables.$panel-border-radius;
+    background-color: variables.$white;
+    box-shadow: variables.$panel-shadow;
+
+    > legend {
+      display: block;
+      width: 100%;
+      margin: 0 0 variables.$panel-body-padding-vertical;
+      padding: 0 0 (variables.$panel-body-padding-vertical * 0.5) 0;
+      float: left;
+      border-bottom: 1px solid variables.$gray-200;
+      background-color: transparent;
+      color: variables.$gray-800;
+      font-size: 1.15em;
+      font-weight: variables.$font-weight-bold;
+    }
+  }
 
   > p > label:first-child {
     margin-right: variables.$label-space;

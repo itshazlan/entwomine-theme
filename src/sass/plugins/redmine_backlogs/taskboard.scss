@@ -2,11 +2,11 @@
 @use "../../variables";
 @use "../../mixins/shadows";
 
-$issue-width:                   85px;
-$issue-height:                  80px;
-$issue-margin:                  5px;
-$issue-padding:                 5px;
-$swimlane-width:                $issue-width + 2 * ($issue-margin + $issue-padding + 1px);
+$issue-width: 85px;
+$issue-height: 80px;
+$issue-margin: 5px;
+$issue-padding: 5px;
+$swimlane-width: $issue-width + 2 * ($issue-margin + $issue-padding + 1px);
 
 #content {
   overflow: visible;
@@ -46,7 +46,6 @@ $swimlane-width:                $issue-width + 2 * ($issue-margin + $issue-paddi
 
 
 // Swimlane
-//
 // Swimlane class is used by:
 // - #board_header
 // - .board
@@ -392,6 +391,7 @@ $swimlane-width:                $issue-width + 2 * ($issue-margin + $issue-paddi
 
   &.ui-widget-content {
     @include shadows.nice-shadow(5);
+
     border: 0 none;
     background: none;
   }
@@ -399,7 +399,6 @@ $swimlane-width:                $issue-width + 2 * ($issue-margin + $issue-paddi
   .ui-dialog-buttonpane.ui-widget-content {
     border: 0 none;
     background: none;
-    background-color: none;
   }
 }
 

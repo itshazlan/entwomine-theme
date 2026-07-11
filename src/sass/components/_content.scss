@@ -1,11 +1,21 @@
 @use "../variables";
 @use "../vendor/font-awesome/variables" as fa-variables;
 
+#wrapper,
+#wrapper2,
+#wrapper3 {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 #wrapper {
   overflow-x: hidden;
 }
 
 #main {
+  flex-grow: 1;
+
   @if variables.$css-grid-layout {
     display: grid;
     grid-template-rows: auto 1fr;
@@ -93,10 +103,8 @@
 
     @if variables.$sidebar-position == "left" {
       border-right: 1px solid variables.$sidebar-link-active-border;
-      box-shadow: inset -9px 0 6px -6px rgb(0 0 0 / .05);
     } @else {
       border-left: 1px solid variables.$sidebar-link-active-border;
-      box-shadow: inset 9px 0 6px -6px rgb(0 0 0 / .05);
     }
   }
 
@@ -155,12 +163,10 @@
               margin-right: -1px;
               border-right-color: variables.$body-bg;
               border-left-color: variables.$sidebar-link-active-side;
-              box-shadow: -3px 1px 2px rgb(0 0 0 / .1);
             } @else {
               margin-left: -(variables.$sidebar-padding-horizontal + 1px);
               border-right-color: variables.$sidebar-link-active-side;
               border-left-color: variables.$body-bg;
-              box-shadow: 3px 1px 2px rgb(0 0 0 / .1);
             }
           }
         }

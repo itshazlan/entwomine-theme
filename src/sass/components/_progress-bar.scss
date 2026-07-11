@@ -49,16 +49,11 @@ table.progress {
 
     &.todo {
       background-color: variables.$progress-bg !important; // stylelint-disable-line declaration-no-important
-      mix-blend-mode: multiply;
     }
   }
 
   .issue & td {
     padding: 0;
-  }
-
-  .context-menu-selection & td.todo {
-    mix-blend-mode: screen;
   }
 }
 

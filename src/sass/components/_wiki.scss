@@ -119,7 +119,13 @@ div.wiki {
   }
 
   blockquote {
-    margin-bottom: 1em;
+    margin: 1.5em 0;
+    padding: 12px 20px;
+    border-left: 4px solid variables.$indigo;
+    border-radius: 0 variables.$border-radius-base variables.$border-radius-base 0;
+    background-color: variables.$gray-50;
+    color: variables.$gray-700;
+    font-style: italic;
 
     > :first-child {
       margin-top: 0;
@@ -202,25 +208,33 @@ div.wiki {
   }
 
   code {
-    padding: .2em .33em;
-    border-radius: variables.$border-radius-base;
-    background-color: color.adjust(variables.$gray-500, $alpha: -.5);
+    padding: .2em .4em;
+    border: 1px solid variables.$gray-200;
+    border-radius: 6px;
+    background-color: variables.$gray-50;
+    color: #db2777;
+    font-family: variables.$font-family-monospace;
     font-size: variables.$font-size-small;
   }
 
   pre {
     width: auto;
     margin-bottom: 1.15em;
-    padding: 12px 15px;
+    padding: 16px 20px;
     overflow: auto hidden;
-    border-radius: variables.$border-radius-base;
-    background-color: color.adjust(variables.$gray-500, $alpha: -.7);
+    border: 1px solid variables.$gray-200;
+    border-radius: variables.$border-radius-large;
+    background-color: variables.$gray-50;
+    color: variables.$gray-800;
+    font-family: variables.$font-family-monospace;
     font-size: variables.$font-size-small;
 
     code {
       padding: 0;
+      border: 0;
       border-radius: 0;
       background-color: transparent;
+      color: inherit;
       font-size: 1em;
     }
   }
@@ -235,10 +249,10 @@ div.wiki {
     max-width: 45%;
     margin-bottom: variables.$line-height-computed;
     margin-left: 0;
-    padding: variables.$padding-small-vertical variables.$padding-small-horizontal;
+    padding: 16px 20px;
     list-style-type: none;
     border: 1px solid variables.$toc-border;
-    border-radius: variables.$border-radius-base;
+    border-radius: variables.$border-radius-large;
     background-color: variables.$toc-bg;
     box-shadow: variables.$toc-shadow;
     color: variables.$toc-text;

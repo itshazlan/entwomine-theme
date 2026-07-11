@@ -29,11 +29,10 @@ table.list {
 
   th,
   .table-list-header {
-    padding: variables.$table-cell-padding;
-    border: 2px solid variables.$table-border-color;
-    border-width: variables.$table-list-header-border;
+    padding: 12px 16px;
+    border-bottom: 2px solid variables.$gray-200;
     background-color: variables.$table-list-header-bg;
-    color: variables.$gray-750;
+    color: variables.$gray-700;
     vertical-align: bottom;
 
     @if variables.$table-list-header-bg == variables.$body-bg {
@@ -52,14 +51,13 @@ table.list {
   }
 
   td {
-    padding: variables.$table-cell-padding;
-    border: 1px solid variables.$table-border-color;
-    border-width: variables.$table-list-item-border;
+    padding: 12px 16px;
+    border-bottom: 1px solid variables.$gray-200;
     text-align: center;
     vertical-align: top;
 
     &.icon {
-      padding-left: variables.$table-cell-padding + variables.$icon-width;
+      padding-left: 16px + variables.$icon-width;
     }
 
     &.id,

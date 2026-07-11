@@ -198,18 +198,60 @@
 
 .ui-dialog {
   &.ui-widget-content {
-    @include shadows.nice-shadow(5);
-
-    padding: 3px;
-    border: 0 none;
+    padding: 0;
+    border: 1px solid variables.$gray-200;
+    border-radius: 12px;
+    background-color: variables.$white;
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05);
 
     .ui-dialog-content {
-      padding: 1em;
+      padding: 20px;
     }
   }
 
+  .ui-dialog-titlebar {
+    position: relative;
+    padding: 14px 20px;
+    border: 0 none;
+    border-bottom: 1px solid variables.$gray-100;
+    border-radius: 12px 12px 0 0;
+    background-color: variables.$gray-50;
+    color: variables.$gray-800;
+  }
+
   .ui-dialog-titlebar-close {
-    right: .5em;
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    transform: translateY(-50%);
+    transition: background-color variables.$transition-time-long ease-in-out;
+    border: 0 none;
+    border-radius: 50%;
+    background-color: transparent;
+    cursor: pointer;
+
+    &:hover {
+      background-color: variables.$gray-200;
+    }
+
+    .ui-button-icon {
+      display: none;
+    }
+
+    &::after {
+      content: "×";
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: variables.$gray-500;
+      font-size: 18px;
+      line-height: 24px;
+    }
   }
 
   .ui-tooltip {
@@ -235,27 +277,31 @@ img.ui-datepicker-trigger {
 }
 
 .ui-datepicker {
-  @include shadows.nice-shadow(3);
-
-  padding: .3em .6em .6em;
-  border: 0 none;
+  padding: 10px;
+  border: 1px solid variables.$gray-200;
+  border-radius: 8px;
+  background-color: variables.$white;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
 
   .ui-datepicker-header {
-    margin: 0 -.3em;
-    padding: .3em;
+    margin: 0;
+    padding: 4px 0 8px;
+    border-bottom: 1px solid variables.$gray-100;
+    background-color: transparent;
+    color: variables.$gray-800;
   }
 
   .ui-datepicker-prev {
-    left: .3em;
+    left: 4px;
   }
 
   .ui-datepicker-next {
-    right: .3em;
+    right: 4px;
   }
 
   .ui-datepicker-prev,
   .ui-datepicker-next {
-    top: .3em;
+    top: 6px;
     border: 0 none;
     background: transparent;
   }

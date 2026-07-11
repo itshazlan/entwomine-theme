@@ -12,6 +12,7 @@
 
 .ui-tooltip-content {
   @include shadows.nice-shadow(2);
+
   position: relative;
   padding: 10px;
   overflow: hidden;
@@ -20,7 +21,7 @@
   color: variables.$tooltip-text;
   font-size: variables.$font-size-list;
   text-align: left;
-  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .ui-tooltip-tip {
@@ -39,7 +40,7 @@
   opacity: .8;
 
   .ui-tooltip-content {
-    text-align: center;
     padding: 0;
+    text-align: center;
   }
 }

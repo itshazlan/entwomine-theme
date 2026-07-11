@@ -8,6 +8,7 @@
 @use "vendor/normalize";
 @use "vendor/bootstrap";
 @use "vendor/font-awesome";
+@use "vendor/select2" as select2-vendor;
 
 
 // Redmine's core elements
@@ -37,6 +38,7 @@
 @use "components/top";
 @use "components/jstoolbar";
 @use "components/flash";
+@use "components/select2";
 @use "components/responsive";
 @use "components/print";
 @use "components/scm";

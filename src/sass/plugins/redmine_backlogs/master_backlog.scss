@@ -7,22 +7,18 @@
 @use "../../mixins/variants";
 @use "../../vendor/bootstrap/mixins/clearfix";
 
-$header-line-height:            math.floor(variables.$line-height-computed * 1.5);
-
-$header-left-width:             30px;
-$header-right-width:            230px;
-$header-right-width-wider:      280px;
-
-$story-left-width:              110px;
-$story-right-width:             110px;
-
-$story-id-width:                51px;
-$story-project-width:           50px;
-$story-status-width:            70px;
-
-$story-tracker-input-width:     100px;
-$story-status-input-width:      85px;
-$story-sp-input-width:          50px;
+$header-line-height: math.floor(variables.$line-height-computed * 1.5);
+$header-left-width: 30px;
+$header-right-width: 230px;
+$header-right-width-wider: 280px;
+$story-left-width: 110px;
+$story-right-width: 110px;
+$story-id-width: 51px;
+$story-project-width: 50px;
+$story-status-width: 70px;
+$story-tracker-input-width: 100px;
+$story-status-input-width: 85px;
+$story-sp-input-width: 50px;
 
 @mixin rb-tracker($parent, $background, $color) {
   #{$parent} .id .t a {
@@ -161,6 +157,7 @@ $story-sp-input-width:          50px;
   .closedbacklog,
   .backlog {
     @include shadows.nice-shadow(1);
+
     display: block;
     position: relative;
     margin: 0 0 (variables.$padding-side * .5);
@@ -189,12 +186,12 @@ $story-sp-input-width:          50px;
     input,
     select {
       border-color: variables.$header-bg;
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, .2);
+      box-shadow: inset 0 1px 3px rgb(0 0 0 / .2);
 
       &:focus {
         border-color: color.adjust(variables.$header-bg, $lightness: 25%);
         box-shadow:
-          inset 0 1px 3px rgba(0, 0, 0, .2),
+          inset 0 1px 3px rgb(0 0 0 / .2),
           0 0 0 1px color.adjust(variables.$header-bg, $lightness: 25%);
         color: variables.$gray-950;
       }
@@ -337,13 +334,13 @@ $story-sp-input-width:          50px;
         left: -1px;
         margin: 0;
         padding: variables.$padding-small-vertical 0;
-        list-style: none;
         transition: visibility 0s .1s;
         border: 1px solid variables.$header-bg;
         border-top-width: 0;
         border-radius: 0 0 variables.$border-radius-base variables.$border-radius-base;
         background-color: variables.$body-bg;
         box-shadow: 0 2px 1px rgba(#000, .1);
+        list-style: none;
 
         a {
           color: variables.$gray-900;
@@ -430,8 +427,8 @@ $story-sp-input-width:          50px;
     min-height: (variables.$line-height-computed + variables.$table-condensed-cell-padding * 2);
     margin: 0;
     padding: 0;
-    list-style: none;
     font-size: variables.$font-size-list;
+    list-style: none;
 
     .v {
       display: none;
@@ -493,6 +490,7 @@ $story-sp-input-width:          50px;
             background-color: color.adjust(variables.$gray-100, $lightness: -3%);
             color: variables.$gray-800;
           }
+
           font-weight: variables.$font-weight-bold;
           text-align: right;
 
@@ -504,6 +502,7 @@ $story-sp-input-width:          50px;
             } @else {
               color: variables.$gray-600;
             }
+
             font-weight: variables.$font-weight-normal;
           }
 
@@ -513,6 +512,7 @@ $story-sp-input-width:          50px;
             } @else {
               background-color: variables.$gray-400;
             }
+
             text-decoration: none;
           }
         }
@@ -579,7 +579,7 @@ $story-sp-input-width:          50px;
     }
 
     &.editing {
-      $input-padding-vertical-small:   3px;
+      $input-padding-vertical-small: 3px;
       $input-padding-horizontal-small: 5px;
 
       border-color: variables.$highlight-border;
@@ -598,7 +598,7 @@ $story-sp-input-width:          50px;
         &:focus {
           border-color: color.adjust(variables.$highlight-border, $lightness: -15%);
           box-shadow:
-            inset 0 1px 2px rgba(0, 0, 0, .075),
+            inset 0 1px 2px rgb(0 0 0 / .075),
             0 0 5px rgba(color.adjust(variables.$highlight-border, $lightness: -15%), .5);
           color: variables.$gray-950;
         }
@@ -606,6 +606,7 @@ $story-sp-input-width:          50px;
 
       .editors {
         @include clearfix.clearfix;
+
         display: block;
         margin-left: $story-tracker-input-width + 5px;
         padding: variables.$table-condensed-cell-padding 0;
@@ -718,6 +719,7 @@ $story-sp-input-width:          50px;
 
   &.ui-widget-content {
     @include shadows.nice-shadow(5);
+
     border: 0 none;
   }
 
@@ -747,7 +749,6 @@ $story-sp-input-width:          50px;
 // In-place Sprint Editor
 
 #backlogs_container {
-
   #backlogs_container .editing .editable {
     display: none;
   }
@@ -757,6 +758,7 @@ $story-sp-input-width:          50px;
 
     a {
       @include variants.button-size(variables.$input-padding-vertical, variables.$input-padding-horizontal, variables.$font-size-base, variables.$line-height-base, variables.$border-radius-base);
+
       display: inline-block;
       margin-bottom: 0;
       transition:
